@@ -339,6 +339,13 @@ berthd/
 
 ---
 
+## Support
+
+berthd is donationware: it is free to use. If it is useful to you, you can support the work through
+[GitHub Sponsors](https://github.com/sponsors/takakix2).
+
+---
+
 ## License
 
 ISC License ([LICENSE](LICENSE)). Third-party library licenses and attributions are documented in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

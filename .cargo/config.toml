@@ -16,6 +16,10 @@
 # 設定が効いていることを検査する）。
 [env]
 BERTHD_JOURNAL_PATH = { value = "target/test-journal.jsonl", relative = true }
+# 検体が起こすシェルの台帳も移す。`$SHELL` が hsh の台では、検体のシェルが開発者の `~/.hsh/state` に
+# 書き、4 万回のループを回す検体は代入 1 回を 1 レコードにするので、台帳が数十万件増える。
+# 注意: 釘付けした台帳には hsh の保持も圧縮も効かない（`target/` に溜まり、`cargo clean` で消える）。
+HSH_JOURNAL_PATH = { value = "target/test-hsh-journal.jsonl", relative = true }
 
 # ─────────────────────────────────────────────────────────────────
 # 検体が開発者の systemd に scope を作らないようにする。

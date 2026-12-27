@@ -389,6 +389,22 @@ mod tests {
         );
     }
 
+    /// 検体が起こすシェルも、開発者の実台帳へ書かないこと。
+    ///
+    /// `$SHELL` が hsh の台では、シェルは自分の台帳を持つ。4 万回のループを回す検体は
+    /// 代入 1 回を 1 レコードとして書くので、実台帳へ向くと 1 回の実行で数万件増える。
+    #[test]
+    fn the_shells_tests_start_never_write_to_the_developers_real_journal() {
+        let p = std::env::var_os("HSH_JOURNAL_PATH").map(std::path::PathBuf::from);
+        let Some(home) = dirs::home_dir() else { return };
+        assert!(
+            p.as_ref()
+                .is_some_and(|p| !p.starts_with(home.join(".hsh"))),
+            "検体のシェルの台帳が移されていない（HSH_JOURNAL_PATH = {p:?}）—— \
+             .cargo/config.toml の [env] が効いていない"
+        );
+    }
+
     use super::*;
 
     /// 名乗りの解決順（環境を触らない純粋テスト）。明示は `AUDIT_ACTOR` だけ。

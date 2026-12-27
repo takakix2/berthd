@@ -317,6 +317,11 @@ berthd/
 └── assets/                       # ロゴ・アイコン類
 ```
 
+## 応援
+
+berthd は寄付ウェアです。無料で使えます。役に立ったら、
+[GitHub Sponsors](https://github.com/sponsors/takakix2) で応援してください。
+
 ## ライセンス
 
 ISC ライセンス（[LICENSE](LICENSE)）。サードパーティ製ライブラリのライセンス表記は [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) を参照してください。

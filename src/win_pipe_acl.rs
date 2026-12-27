@@ -202,7 +202,9 @@ mod tests {
     #[tokio::test]
     async fn a_pipe_served_by_this_process_is_owned_by_me() {
         use std::os::windows::io::AsRawHandle as _;
-        let name = probe_name("owner");
+        // 名前は検体ごとに変えること。検体は並べて走り、`first_pipe_instance(true)` は同じ名前の口が
+        // 在ると `ERROR_ACCESS_DENIED`（os error 5）を返す（#73: 下の `owner` と取り合って落ちていた）。
+        let name = probe_name("served");
         let server = tokio::net::windows::named_pipe::ServerOptions::new()
             .first_pipe_instance(true)
             .create(&name)
